@@ -72,3 +72,5 @@ npm --prefix server run dev
 ```bash
 npm
 ```
+
+A full-stack task management application built with React, Express, and SQLite.
