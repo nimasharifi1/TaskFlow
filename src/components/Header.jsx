@@ -29,7 +29,7 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-30 flex h-16 items-center justify-between border-b px-5 backdrop-blur-xl transition-colors sm:px-8 lg:px-10 ${
+      className={`sticky top-0 z-30 flex h-16 items-center justify-between border-b px-4 backdrop-blur-xl transition-colors sm:px-6 lg:px-10 ${
         isDark
           ? 'border-white/[0.07] bg-[#101116]/90'
           : 'border-slate-200 bg-white/90'
@@ -76,7 +76,7 @@ export default function Header() {
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <motion.button
           whileHover={{ scale: 1.1 }}
           type="button"
@@ -134,14 +134,14 @@ export default function Header() {
                 {user.name?.charAt(0).toUpperCase()}
               </span>
 
-              <span className="max-w-28 truncate text-sm font-semibold">
+              <span className="hidden max-w-28 truncate text-sm font-semibold sm:inline">
                 {user.name}
               </span>
             </Link>
           ) : (
             <Link
               to="/auth"
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition hover:bg-violet-500"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-violet-600 px-3 text-xs font-semibold text-white shadow-lg shadow-violet-500/20 transition hover:bg-violet-500 sm:px-4 sm:text-sm"
             >
               Get started
               <span aria-hidden="true">→</span>

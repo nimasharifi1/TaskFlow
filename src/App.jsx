@@ -19,12 +19,12 @@ export default function App() {
     >
       <Header />
 
-      <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="mx-auto grid min-w-0 max-w-[1600px] lg:grid-cols-[230px_minmax(0,1fr)]">
         <Sidebar />
 
-        <main className="min-w-0 px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+        <main className="min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
           <MainSections />
-          <div className="mt-8 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_250px]">
+          <div className="mt-8 grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_250px]">
             <TaskList />
 
             <Aside />

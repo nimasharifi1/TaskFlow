@@ -93,7 +93,7 @@ export default function MainSections() {
         </button>
         <AnimatePresence>{isFormOpen && <TaskForm />}</AnimatePresence>
       </section>
-      <section className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <section className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         {stats.map((stat, index) => (
           <article
             key={stat.label}

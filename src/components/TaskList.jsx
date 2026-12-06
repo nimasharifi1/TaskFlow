@@ -68,7 +68,7 @@ export default function TaskList() {
             : 'border-slate-200 bg-white text-slate-900 placeholder:text-slate-400'
         }`}
       />
-      <div className="mb-4 flex items-end justify-between gap-4">
+      <div className="mb-4 flex items-end justify-between gap-2">
         <div>
           <p
             className={`text-[10px] font-bold tracking-[0.18em] ${isDark ? 'text-zinc-600' : 'text-slate-400'}`}
@@ -76,14 +76,14 @@ export default function TaskList() {
             YOUR LIST
           </p>
           <h2
-            className={`mt-1.5 text-lg font-semibold tracking-tight ${isDark ? 'text-zinc-100' : 'text-slate-900'}`}
+            className={`mt-1.5 text-base font-semibold tracking-tight sm:text-lg ${isDark ? 'text-zinc-100' : 'text-slate-900'}`}
           >
             {getViewTitle()}
           </h2>
         </div>
 
         <span
-          className={`rounded-lg border px-2.5 py-1.5 text-[12px] ${
+          className={`shrink-0 rounded-lg border px-2 py-1.5 text-[11px] sm:px-2.5 sm:text-xs ${
             isDark
               ? 'border-white/8 bg-white/2.5 text-zinc-500'
               : 'border-slate-200 bg-white text-slate-500'
@@ -119,7 +119,7 @@ export default function TaskList() {
       <button
         onClick={toggleForm}
         type="button"
-        className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed py-3 text-xs font-medium transition ${
+        className={`mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed py-3 text-sm font-medium transition ${
           isDark
             ? 'border-white/12 text-zinc-500 hover:border-violet-400/40 hover:bg-violet-400/4 hover:text-violet-300'
             : 'border-slate-300 text-slate-500 hover:border-violet-400 hover:bg-violet-50 hover:text-violet-700'

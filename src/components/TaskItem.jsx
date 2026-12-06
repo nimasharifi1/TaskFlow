@@ -61,7 +61,7 @@ export default function TaskItem({ task }) {
         opacity: 0,
         transition: { duration: 0.2 },
       }}
-      className={`group flex min-w-0 items-center gap-3 rounded-xl border p-4 transition duration-200 sm:gap-4 ${
+      className={`group flex min-w-0 items-center gap-2 rounded-xl border p-3 transition duration-200 sm:gap-4 sm:p-4 ${
         isDark
           ? 'border-white/[0.07] bg-[#191a21] hover:border-violet-400/25 hover:bg-[#1d1e27]'
           : 'border-slate-200 bg-white hover:border-violet-300 hover:shadow-md hover:shadow-slate-900/4'
@@ -133,7 +133,7 @@ export default function TaskItem({ task }) {
       </motion.div>
 
       <span
-        className={`ml-auto shrink-0 rounded-md border px-2.5 py-1 text-xs font-medium transition-transform duration-200 group-hover:-translate-x-1 ${
+        className={`ml-auto max-w-[76px] shrink-0 truncate rounded-md border px-2 py-1 text-[10px] font-medium transition-transform duration-200 sm:max-w-none sm:px-2.5 sm:text-xs sm:group-hover:-translate-x-1 ${
           isDark
             ? 'border-white/[0.07] bg-white/2.5 text-zinc-500'
             : 'border-slate-200 bg-slate-50 text-slate-500'
@@ -147,7 +147,7 @@ export default function TaskItem({ task }) {
           onClick={handleToggleMenu}
           type="button"
           aria-label={`More options for ${task.title}`}
-          className={`shrink-0 rounded-lg px-1.5 py-1 text-lg leading-none transition opacity-0 duration-200 group-hover:opacity-100 ${
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg text-lg leading-none transition opacity-100 duration-200 sm:opacity-0 sm:group-hover:opacity-100 ${
             isDark
               ? 'text-zinc-600 hover:bg-white/6 hover:text-zinc-200'
               : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
