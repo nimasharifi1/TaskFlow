@@ -6,8 +6,7 @@ import { motion } from 'framer-motion';
 export default function Header() {
   const { isDark, toggleTheme } = use(ThemeContext);
   const [user, setUser] = useState(null);
-
-  const API_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
+  const API_URL = '';
 
   useEffect(() => {
     async function checkUser() {

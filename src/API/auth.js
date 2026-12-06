@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
+const API_URL = '';
 
 export async function signupUser({ name, email, password }) {
   const response = await fetch(`${API_URL}/api/auth/signup`, {

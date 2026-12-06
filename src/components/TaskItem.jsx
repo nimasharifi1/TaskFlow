@@ -15,7 +15,10 @@ export default function TaskItem({ task }) {
   }
 
   async function handleDeleteTask(id) {
-    if (currentUser) {
+    const taskToDelete = tasks.find((task) => task.id === id);
+    if (!taskToDelete) return;
+
+    if (currentUser && taskToDelete.userId != null) {
       try {
         await deleteTask(id);
       } catch (error) {
@@ -26,7 +29,6 @@ export default function TaskItem({ task }) {
 
     setTasks((prev) => prev.filter((task) => task.id !== id));
   }
-
   function handleToggleMenu() {
     setMenuOpen((prev) => !prev);
   }
@@ -37,7 +39,7 @@ export default function TaskItem({ task }) {
 
     const updatedCompletion = !currentTask.isCompleted;
 
-    if (currentUser) {
+    if (currentUser && currentTask.userId != null) {
       try {
         await updateTask(id, { isCompleted: updatedCompletion });
       } catch (error) {

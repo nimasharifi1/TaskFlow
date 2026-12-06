@@ -66,35 +66,37 @@ export default function TaskForm() {
       dueDate: formData.dueDate,
     };
 
+    const existingTask = tasks.find((task) => task.id === editedTaskId);
+    const isPersonalTask = existingTask?.userId != null;
+
     try {
-      if (currentUser) {
-        // Signed-in users save changes through the API.
-        if (editedTaskId != null) {
+      if (editedTaskId != null) {
+        if (currentUser && isPersonalTask) {
           const updatedTask = await updateTask(editedTaskId, taskData);
 
-          setTasks((prevTasks) =>
-            prevTasks.map((task) =>
+          setTasks((prev) =>
+            prev.map((task) =>
               task.id === editedTaskId
                 ? { ...task, ...taskData, ...updatedTask }
                 : task,
             ),
           );
         } else {
+          // Default tasks and guest tasks are temporary.
+          setTasks((prev) =>
+            prev.map((task) =>
+              task.id === editedTaskId ? { ...task, ...taskData } : task,
+            ),
+          );
+        }
+      } else {
+        if (currentUser) {
           const newTask = await addTask({
             ...taskData,
             isCompleted: false,
           });
 
-          setTasks((prevTasks) => [...prevTasks, newTask]);
-        }
-      } else {
-        // Guests update React state only. No API calls.
-        if (editedTaskId != null) {
-          setTasks((prevTasks) =>
-            prevTasks.map((task) =>
-              task.id === editedTaskId ? { ...task, ...taskData } : task,
-            ),
-          );
+          setTasks((prev) => [...prev, newTask]);
         } else {
           const guestTask = {
             id: `guest-${crypto.randomUUID()}`,
@@ -102,7 +104,7 @@ export default function TaskForm() {
             isCompleted: false,
           };
 
-          setTasks((prevTasks) => [...prevTasks, guestTask]);
+          setTasks((prev) => [...prev, guestTask]);
         }
       }
 

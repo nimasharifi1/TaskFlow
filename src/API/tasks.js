@@ -2,7 +2,7 @@ export default async function getTasks() {
   return request('/api/tasks');
 }
 
-const API_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
+const API_URL = '';
 
 async function request(url, options = {}) {
   const response = await fetch(`${API_URL}${url}`, {

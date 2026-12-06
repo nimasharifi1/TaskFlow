@@ -14,7 +14,7 @@ export default function AuthPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const API_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
+  const API_URL = '';
 
   const isSignup = mode === 'signup';
 
@@ -24,7 +24,11 @@ export default function AuthPage() {
     event.preventDefault();
     setError('');
 
-    if (password.trim().length < 8 || name.trim().length < 3 || !email.trim()) {
+    if (
+      password.trim().length < 8 ||
+      !email.trim() ||
+      (isSignup && name.trim().length < 3)
+    ) {
       animate(
         'input',
         { x: [-10, 0, 10, 0] },
@@ -127,7 +131,7 @@ export default function AuthPage() {
               {isSignup ? 'Make space for progress.' : 'Welcome back.'}
             </motion.h1>
           </AnimatePresence>
-          <animatePrecense>
+          <AnimatePresence>
             <motion.p
               key={mode}
               initial={{ opacity: 0, y: 6 }}
@@ -140,7 +144,7 @@ export default function AuthPage() {
                 ? 'Create your account and get things moving.'
                 : 'Log in to pick up where you left off.'}
             </motion.p>
-          </animatePrecense>
+          </AnimatePresence>
         </div>
         <AnimatePresence mode="wait">
           <motion.div
@@ -190,7 +194,7 @@ export default function AuthPage() {
             </div>
 
             <form ref={scope} onSubmit={handleSubmit} className="space-y-4">
-              <animatePrecense>
+              <AnimatePresence>
                 {isSignup && (
                   <motion.div
                     key="full-name"
@@ -219,7 +223,7 @@ export default function AuthPage() {
                     />
                   </motion.div>
                 )}
-              </animatePrecense>
+              </AnimatePresence>
 
               <div>
                 <label

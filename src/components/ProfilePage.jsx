@@ -29,7 +29,7 @@ export default function ProfilePage() {
 
   const mutedClass = isDark ? 'text-zinc-400' : 'text-slate-500';
 
-  const API_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
+  const API_URL = '';
 
   useEffect(() => {
     async function loadProfile() {
