@@ -19,7 +19,7 @@ export default function App() {
     >
       <Header />
 
-      <div className="mx-auto grid min-w-0 max-w-[1600px] lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="mx-auto grid w-full min-w-0 grid-cols-1 max-w-[1600px] lg:grid-cols-[230px_minmax(0,1fr)]">
         <Sidebar />
 
         <main className="min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">

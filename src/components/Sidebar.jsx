@@ -52,7 +52,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`flex min-w-0 flex-col border-b px-3 py-3 transition-colors sm:px-4 sm:py-4 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4rem)] lg:border-b-0 lg:border-r lg:px-5 lg:py-7 ${
+      className={`flex min-w-0  w-full flex-col border-b px-3 py-3 transition-colors sm:px-4 sm:py-4 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4rem)] lg:border-b-0 lg:border-r lg:px-5 lg:py-7 ${
         isDark
           ? 'border-white/[0.07] bg-[#131419]'
           : 'border-slate-200 bg-slate-100/80'
@@ -64,7 +64,7 @@ export default function Sidebar() {
         WORKSPACE
       </p>
 
-      <nav className="grid grid-cols-2 gap-2 lg:flex lg:flex-col">
+      <nav className="flex gap-1.5 overflow-x-auto lg:flex-col lg:shrink-0 lg:overflow-visible">
         {navigation.map((item) => (
           <button
             onClick={() => {
